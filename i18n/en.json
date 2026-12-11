@@ -1,0 +1,15 @@
+[
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos), Gitea by default or Forgejo with `--product forgejo`:",
+  ", or with `--runtime kubernetes` on the workspace's kind cluster at the node's address.",
+  ".ddev.site, or with `--runtime docker` or `podman` at http://127.0.0.1:",
+  "\"` runs one of the forge's own commands in its container (`--run \"admin user list\"`),",
+  "` points the dashboard's Gitea at the site as that account (a new access token in the plugin's settings, never shown).",
+  "` says what the site is and lists its accounts; `--run \"",
+  "` sets up webship-js with the Gitea and Forgejo step pack; `--run` runs the suite.",
+  "`bash cmd-gitea-project.sh",
+  "`bash cmd-tools-gitea-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "A repository of your Gitea or Forgejo is owner/name, or its clone URL.",
+  "and `--connect",
+  "the product's own image (Gitea 1.27.3, Forgejo 17.0.2 by default, `--release`) on the project's own PostgreSQL, on DDEV at https://"
+]

@@ -118,7 +118,9 @@ test('the issues read as items with their milestone; the current milestone is th
   assert.strictEqual(currentMilestone([{ title: 'Later', state: 'open' }, { title: 'Done', state: 'closed', due_on: '2026-12-01T00:00:00Z' }]), 'Later', 'an open milestone with no date');
 });
 
-test('the token goes in a header file, never on curl\'s command line; the views ask the forge what they mean', async () => {
+test('the token goes in a header file, never on curl\'s command line; the views ask the forge what they mean', async (t0) => {
+  // The fixtures' sprint is due on 2026-12-06: read the views on a day it is current.
+  t0.mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-25T12:00:00Z') });
   const root = tree();
   const { api, calls } = fakeApi(root);
   const t = giteaTracker(api, giteaProvider(api));

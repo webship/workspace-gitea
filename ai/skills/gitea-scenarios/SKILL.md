@@ -58,6 +58,8 @@ only read). A suite reads them and never changes them.
 `examples/` holds three features that pass on Gitea and on Forgejo built with `--install --add-users --sample-content`:
 the session (`session.feature`), an issue worked by a member (`issue.feature`) and the roles (`roles.feature`).
 
+`label:` is the name of this plugin's menu button on a site row, instead of the provider's: one string, or one per language. Empty keeps the provider's name.
+
 ## The book
 
 For any automated functional testing in this work (a Gherkin feature, a step definition, choosing a

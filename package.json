@@ -20,13 +20,15 @@
     "features",
     "scripts",
     "testing",
-    "README.md"
+    "README.md",
+    "i18n"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepare": "npm run build",
     "test": "npm run build && node --test dist/tests/*.test.js",
-    "lint": "tsc -p tsconfig.json --noEmit"
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
   },
   "workspacePlugin": {
     "name": "gitea",
@@ -104,7 +106,10 @@
       "features/gitea.feature",
       "features/gitea-runtimes.feature"
     ],
-    "featuresSite": "cmd-gitea-project.sh ci-gitea --install --add-users --sample-content --runtime docker"
+    "featuresSite": "cmd-gitea-project.sh ci-gitea --install --add-users --sample-content --runtime docker",
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
   },
   "dependencies": {
     "@webship.co/workspace-forge": "^1.0.11",
@@ -112,7 +117,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@webship.co/workspace-plugin-api": "^1.0.11",
+    "@webship.co/workspace-plugin-api": "^1.0.14",
     "typescript": "^5.9.0"
   },
   "publishConfig": {
