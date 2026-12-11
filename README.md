@@ -202,3 +202,13 @@ The same suite runs on Gitea and on Forgejo, and leaves the site as it found it.
 
 ISC (see `LICENSE`). Gitea is MIT and Forgejo GPL-3.0-or-later; the plugin runs their images and carries none of their
 code.
+
+## Languages
+
+The strings this plugin draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`, which the manifest's `translations` ships. On a dashboard drawn in Arabic the plugin's menus, pages and settings labels are in Arabic; an older dashboard shows the English text.
+
+After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.
+
+The name of this plugin's menu button can be the owner's: `label` in its settings, one string or one per language (`label: { en: Acme Cloud, ar: … }`); empty keeps the provider's name.
+
+The words for its items can be the owner's: `labels` (`item`, `items`) in its settings, each one string or one per language (`item: { en: request, ar: … }`); empty keeps the provider's words.
