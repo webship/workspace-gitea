@@ -31,7 +31,7 @@ test('the manifest names the platform, says Forgejo is covered, and every file i
   const names = manifest.scripts.machine.map((f: string) => path.basename(f));
   assert.strictEqual(new Set(names).size, names.length, 'the machine files have names of their own');
   assert.strictEqual(manifest.featuresSite, 'cmd-gitea-project.sh ci-gitea --install --add-users --sample-content --runtime docker', 'CI builds a site on Docker Compose for the features');
-  assert.deepStrictEqual(pkg.dependencies, { '@webship.co/workspace-forge': '^1.0.11', '@webship.co/workspace-tracker': '^1.0.2' });
+  assert.deepStrictEqual(pkg.dependencies, { '@webship.co/workspace-forge': '^1.0.12', '@webship.co/workspace-tracker': '^1.0.3' });
 });
 
 test('every command finds the workspace by itself, names its folder, and sources its args from where the installer puts them', () => {
