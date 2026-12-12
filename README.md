@@ -198,6 +198,10 @@ The same suite runs on Gitea and on Forgejo, and leaves the site as it found it.
 | Prompt | `gitea-build-and-test` | Build a site and prove it with its first feature |
 | Prompt | `gitea-issue-to-branch` | Work an issue on a branch |
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 ISC (see `LICENSE`). Gitea is MIT and Forgejo GPL-3.0-or-later; the plugin runs their images and carries none of their
