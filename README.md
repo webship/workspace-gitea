@@ -1,5 +1,9 @@
 # @webship.co/workspace-gitea
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-gitea) · [GitHub](https://github.com/webship/workspace-gitea) · [Issues](https://github.com/webship/workspace-gitea/issues) · [Releases](https://github.com/webship/workspace-gitea/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/gitea) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 **Gitea and Forgejo**, the open-source self-hosted Git forges, for the
 [Webship Workspace](https://github.com/webship/workspace), a container-based workspace (DDEV by default). One plugin
 covers both: Forgejo is the fork of Gitea that keeps its API, so the same builder, forge and tracker serve either, and
@@ -30,6 +34,8 @@ bash core/scripts/plugins.sh --activate gitea --with-needs
 bash core/scripts/plugins.sh --install gitea --with-needs
 bash core/scripts/plugins.sh --configure gitea
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require gitea --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 ## What it needs
 
@@ -201,6 +207,19 @@ The same suite runs on Gitea and on Forgejo, and leaves the site as it found it.
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Gitea (the build makes them with its own tools).
+
+| User | Role in Gitea | What they can do |
+| --- | --- | --- |
+| `owner` | repository owner | Everything of the repository |
+| `member` | collaborator Write | Pushes, merges, manages issues |
+| `reader` | collaborator Read | Reads, opens issues |
+| `stranger` | (no access) | Refused private repository |
+
+Roles as Gitea documents them: https://docs.gitea.com/usage/permissions
 
 ## License
 

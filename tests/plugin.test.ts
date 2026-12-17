@@ -139,7 +139,7 @@ test('the docs say container-based, say Forgejo is covered, name only what ships
     for (const m of mails) assert.match(m, /@example\.(com|org|invalid)$/, `${f}: ${m} is not an example address`);
   }
   const readme = read('README.md');
-  assert.match(readme.split('\n').slice(0, 6).join('\n'), /Forgejo/, 'the README says Forgejo at its top');
+  assert.match(readme.replace(/<!-- links:start -->[\s\S]*?<!-- links:end -->\n*/, '').split('\n').slice(0, 6).join('\n'), /Forgejo/, 'the README says Forgejo at its top');
   for (const c of COMMANDS) assert.ok(readme.includes(c), `the README lists ${c}`);
   const settings = read('config/plugin.gitea.settings.yml');
   const keys = [...settings.matchAll(/^ {0,2}([a-z_]+):/gm)].map((m) => m[1]).filter((k) => k !== 'tracker');
